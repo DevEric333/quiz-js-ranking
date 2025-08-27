@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quiz Interativo com Ranking</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <h1>Quiz JS</h1>
+      <div class="status">
+        <span id="question-counter">Pergunta 1/5</span>
+        <span id="timer">⏱️ 15</span>
+      </div>
+    </header>
+
+    <section id="screen-start" class="screen active">
+      <h2>Bem-vindo(a)!</h2>
+      <p>Você terá 15 segundos por pergunta. Boa sorte!</p>
+      <button id="btn-start" class="btn primary">Começar</button>
+      <hr />
+      <h3>Ranking (Top 5)</h3>
+      <ol id="ranking-list" class="ranking"></ol>
+    </section>
+
+    <section id="screen-quiz" class="screen">
+      <h2 id="question-text">Pergunta aqui</h2>
+      <div id="answers" class="answers"></div>
+      <div class="actions">
+        <button id="btn-next" class="btn" disabled>Próxima</button>
+      </div>
+    </section>
+
+    <section id="screen-end" class="screen">
+      <h2>Fim do Quiz!</h2>
+      <p>Sua pontuação: <strong id="final-score">0</strong></p>
+      <form id="save-form" class="save-form">
+        <label>
+          Seu nome:
+          <input id="player-name" type="text" maxlength="20" placeholder="Ex.: Ana" required />
+        </label>
+        <button class="btn primary" type="submit">Salvar no Ranking</button>
+      </form>
+      <div class="end-actions">
+        <button id="btn-restart" class="btn">Jogar de novo</button>
+        <button id="btn-clear" class="btn danger">Limpar Ranking</button>
+      </div>
+      <h3>Ranking (Top 5)</h3>
+      <ol id="ranking-list-end" class="ranking"></ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Feito com HTML, CSS e JavaScript • LocalStorage para Ranking</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
